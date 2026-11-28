@@ -1,7 +1,5 @@
 package pvz.logic.gameobjects;
 import utils.Position;
-import pvz.logic.Game;
-import pvz.logic.GameItem;
 import pvz.logic.GameObject;
 import pvz.logic.GameWorld;
 import pvz.view.Messages;
@@ -13,7 +11,7 @@ public abstract class Zombie extends GameObject{
 	protected int damage;
 	protected int initialHealth;
 	protected int moveEveryCycles;
-	
+	protected boolean porExplosion;
 	public abstract String shortName();
 	public abstract String longName();
 	public boolean matchZombie(String nombre) {
@@ -79,10 +77,14 @@ public abstract class Zombie extends GameObject{
 	public String getDescription() {
 		return String.format(Messages.ZOMBIE_DESCRIPTION, longName(), moveEveryCycles, damage, initialHealth);
 	}
-	
 	@Override
-    public boolean receivePlantAttack(int damage) {
-        receiveDamage(damage);
+	public void setAlive(boolean alive,boolean PorExplosion) {
+        this.alive = alive;
+        porExplosion=PorExplosion;
+    }
+	@Override
+    public boolean receivePlantAttack(int damage,boolean porExplosion) {
+        receiveDamage(damage,porExplosion);
         return true;
     }
 }

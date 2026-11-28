@@ -47,6 +47,7 @@ public class GamePrinter implements GameView {
 		buffer.append(String.format(Messages.REMAINING_ZOMBIES, game.getRemainingZombies()));
 		buffer.append(String.format(Messages.GENERATED_SUNS, game.generatedSuns()));
 		buffer.append(String.format(Messages.CAUGHT_SUNS, game.getCaughtSuns()));
+		buffer.append(String.format("Score: %d%n", game.getScore()));
 		return buffer.toString();
 	}
 
@@ -81,6 +82,7 @@ public class GamePrinter implements GameView {
 			buffer.append(Messages.ZOMBIES_WIN);
 		} else if(game.playerWins()) {
 			buffer.append(Messages.PLAYER_WINS);
+			buffer.append("Total score: %d%n"+game.getScore());
 		}
 		System.out.println(buffer);
 	}

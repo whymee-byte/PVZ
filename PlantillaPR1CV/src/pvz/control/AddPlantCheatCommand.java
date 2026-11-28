@@ -1,5 +1,6 @@
 package pvz.control;
 
+import pvz.control.exceptions.*;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -10,7 +11,7 @@ public class AddPlantCheatCommand extends Command {
     private Position position;
 
     public AddPlantCheatCommand() {
-    	this.name=Messages.COMMAND_CHEAT_PLANT_NAME;
+        this.name=Messages.COMMAND_CHEAT_PLANT_NAME;
 		this.shortcut=Messages.COMMAND_CHEAT_PLANT_SHORTCUT;
 		this.details=Messages.COMMAND_CHEAT_PLANT_DETAILS;
 		this.help= Messages.COMMAND_CHEAT_PLANT_HELP;
@@ -23,28 +24,29 @@ public class AddPlantCheatCommand extends Command {
     }
 
     @Override
-    protected Command create(String[] words) {
+    public Command create(String[] words) throws CommandParseException {
         if(words.length!=4) {
-        	return new IllegalParametersCommand(Messages.COMMAND_PARAMETERS_MISSING);
+            throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
         }
         try {
-        	//quizas puede haber un error de row y col
-        	int col=Integer.parseInt(words[2]);
-        	int row=Integer.parseInt(words[3]);
-        	return new AddPlantCheatCommand(words[1],new Position(row,col));
+            //quizas puede haber un error de row y col
+            int col=Integer.parseInt(words[2]);
+            int row=Integer.parseInt(words[3]);
+            return new AddPlantCheatCommand(words[1],new Position(row,col));
         }catch(NumberFormatException e){
-        	return new IllegalParametersCommand(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+            throw new CommandParseException((Messages.INVALID_POSITION + " (%s, %s)").formatted(words[2], words[3]), e);
         }
     }
 
     @Override
-    public void execute(GameModel model, GameView view) {
-    	if(!model.addGameObject(plantName, position, true)) {
-			view.showError("Could not add plant");
-			return;
-		} else {
-			model.update();
-			view.showGame();
-		}
+    public void execute(GameModel model, GameView view) throws CommandExecuteException {
+        try {
+            model.addGameObject(plantName, position, true);
+        }catch(GameException e) {
+            throw new CommandExecuteException(e);
+        }
+
+		model.update();
+		view.showGame();
     }
 }

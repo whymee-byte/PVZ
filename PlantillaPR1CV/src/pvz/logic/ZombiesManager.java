@@ -3,6 +3,7 @@ package pvz.logic;
 import java.util.Random;
 
 import pvz.control.Level;
+import pvz.control.exceptions.*;
 import pvz.logic.gameobjects.Zombie;
 import pvz.logic.gameobjects.ZombieFactory;
 import utils.Position;
@@ -53,16 +54,15 @@ public class ZombiesManager {
 		return canAdd;
 	}
 
-	public boolean addZombie(String name, Position position) {
+	public void addZombie(String name, Position position) throws GameException {
 		if (!gw.isInsideBoard(position) || !gw.isEmpty(position)) {
-			return false;
+			throw new InvalidPositionException(position);
 		}
 		Zombie zombie = ZombieFactory.spawnZombie(name, gw, position);
 		if (zombie == null) {
-			return false;
+			throw new NotAvailableGameObjectException(name);
 		}
 		placeZombie(zombie);
-		return true;
 	}
 
 	private void placeZombie(Zombie zombie) {

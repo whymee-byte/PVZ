@@ -1,11 +1,11 @@
 package pvz.logic.gameobjects;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 import java.util.StringJoiner;
 
 import pvz.logic.GameWorld;
+import pvz.logic.gameobjects.plantTypes.*;
 import pvz.view.Messages;
 import utils.Position;
 

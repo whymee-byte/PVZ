@@ -46,7 +46,7 @@ public class Messages {
 
 	public static final String INVALID_POSITION = "Invalid position";
 
-	public static final String INVALID_GAME_OBJECT = String.format("Invalid object%n");
+	public static final String INVALID_GAME_OBJECT = "Invalid object: %s";
 
 	public static final String INVALID_COMMAND = "Invalid command";
 

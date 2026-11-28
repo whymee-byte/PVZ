@@ -1,7 +1,8 @@
-package pvz.logic.gameobjects;
+package pvz.logic.gameobjects.plantTypes;
 
 import pvz.logic.GameWorld;
 import pvz.logic.actions.ExplosionAction;
+import pvz.logic.gameobjects.Plant;
 import pvz.view.Messages;
 import utils.Position;
 
@@ -15,7 +16,7 @@ public class CherryBomb extends Plant{
 	private static final String NAME = Messages.CHERRY_BOMB_NAME;
 	private static final String NAME_AND_SHORT = Messages.CHERRY_BOMB_NAME_SHORTCUT;
 	
-	CherryBomb(){
+	public CherryBomb(){
 		this(null,null);
 	}
 	protected CherryBomb(GameWorld game, Position position) {

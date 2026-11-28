@@ -1,5 +1,8 @@
 package pvz.control;
 
+import pvz.control.exceptions.CommandExecuteException;
+import pvz.control.exceptions.CommandParseException;
+import pvz.control.exceptions.GameException;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -21,24 +24,26 @@ public class CatchCommand extends Command {
 	}
 	
 	@Override
-	protected Command create(String [] argumentos) {
-		if(argumentos.length!=3)return null;
+	public Command create(String[] argumentos) throws CommandParseException {
+		if (argumentos.length != 3) {
+			throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		}
 		try {
 			int row=Integer.parseInt(argumentos[2]);
 			int col=Integer.parseInt(argumentos[1]);
 			return new CatchCommand(row,col);
 		} catch(NumberFormatException e) {
-			return new IllegalParametersCommand(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+			throw new CommandParseException((Messages.INVALID_POSITION + " (%s, %s)").formatted(argumentos[1], argumentos[2]), e);
 		}
 	}
 	
 	@Override
-	public void execute(GameModel model, GameView view) {
-		if(model.catchObject(position)) {
+	public void execute(GameModel model, GameView view) throws CommandExecuteException {
+		try {
+			model.catchObject(position);
 			view.showGame();
-		}else {
-			view.showError("Unable to catch a sun, either you already caught one or there is none in that position");
-			//view.showError(Messages.NO_CATCHABLE_IN_POSITION.formatted(position.column(), position.row()));
+		}catch(GameException e) {
+			throw new CommandExecuteException(e);
 		}
 	}
 }

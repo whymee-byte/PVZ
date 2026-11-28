@@ -2,6 +2,7 @@ package pvz.logic;
 
 import utils.Position;
 import pvz.control.Level;
+import pvz.control.exceptions.GameException;
 public interface GameModel {
 	void reset();
 
@@ -9,7 +10,7 @@ public interface GameModel {
 	void update();
 	void quit();
 	public boolean hasGameFinished();
-	public boolean addGameObject(String plantName, Position position,boolean cost);
-	boolean addZombie(String name, Position position);
-	public boolean catchObject(Position position);
+	public void addGameObject(String plantName, Position position,boolean cost)throws GameException;
+	void addZombie(String name, Position position) throws GameException;
+	public void catchObject(Position position)throws GameException;
 }

@@ -1,5 +1,6 @@
 package pvz.control;
 
+import pvz.control.exceptions.CommandParseException;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -17,6 +18,12 @@ public class UpdateCommand extends Command {
 	    return word.isEmpty() || super.matchCommand(word);
 	}
 	
+	@Override
+	public Command create(String[] words) throws CommandParseException {
+		return words.length == 0 ? this : super.create(words);
+	}
+
+	@Override
 	public void execute(GameModel model, GameView view) {
 		model.update();
 		view.showGame();

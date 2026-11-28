@@ -29,6 +29,9 @@ public abstract class GameObject implements GameItem {
         return this.alive;
     }
 
+    public void setAlive(boolean alive,boolean PorExplosion) {
+        this.alive = alive;
+    }
     public void setAlive(boolean alive) {
         this.alive = alive;
     }
@@ -58,7 +61,7 @@ public abstract class GameObject implements GameItem {
     }
     
     @Override
-    public boolean receivePlantAttack(int damage) { //Tiene que ser sobreescrito por los zombies
+    public boolean receivePlantAttack(int damage, boolean porExplosion) { //Tiene que ser sobreescrito por los zombies
     	return false;
     }
 
@@ -70,6 +73,12 @@ public abstract class GameObject implements GameItem {
         health -= damage;
         if (health <= 0) {
             setAlive(false);
+        }
+    }
+	public void receiveDamage(int damage,boolean PorExplosion) {
+        health -= damage;
+        if (health <= 0) {
+            setAlive(false,PorExplosion);
         }
     }
 }

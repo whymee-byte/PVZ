@@ -66,7 +66,7 @@ public class GameObjectContainer {
 		return null;
 	}
 
-	public GameItem getGameItemInPosition(Position position) {
+	protected GameItem getGameItemInPosition(Position position) {
 		for (GameObject obj : gameObjects) {
 			if (obj.isAlive() && obj.isInPosition(position)) {
 				return obj;
@@ -104,14 +104,14 @@ public class GameObjectContainer {
 	
 	public void attackPlant(Position p, int damage, int maxCol) {
 		while (p.column() < maxCol) {
-			if (damageZombieAt(p, damage)) return;
+			if (damageZombieAt(p, damage,false)) return;
 			p = p.right();
 		}
 	}
 
-	public boolean damageZombieAt(Position position, int damage) {
+	public boolean damageZombieAt(Position position, int damage,boolean PorExplosion) {
 		for (GameObject obj : gameObjects) {
-			if (obj.isInPosition(position) && obj.isAlive() && obj.receivePlantAttack(damage)) {
+			if (obj.isInPosition(position) && obj.isAlive() && obj.receivePlantAttack(damage,PorExplosion)) {
 				return true;
 			}
 		}

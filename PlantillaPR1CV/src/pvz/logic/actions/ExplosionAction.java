@@ -23,7 +23,7 @@ public class ExplosionAction implements GameAction {
 		for(int i=0;i<positions.length;i++) {
 			if(!game.isInsideBoard(positions[i]))continue;
 			if(damagesZombies) {
-				game.damageZombieAt(positions[i], damage);
+				game.damageZombieAt(positions[i], damage,true);
 			} else {
 				game.damagePlantAt(positions[i], damage);
 			}

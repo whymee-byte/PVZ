@@ -35,6 +35,8 @@ public class BucketHeadZombie extends Zombie{
 
 	@Override
 	public void onExit() {
+		if(porExplosion)gw.addScore(20);
+		else gw.addScore(10);
 		gw.zombieDied();
 	}
 	

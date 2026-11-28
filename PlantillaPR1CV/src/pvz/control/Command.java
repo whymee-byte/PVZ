@@ -1,4 +1,6 @@
 package pvz.control;
+import pvz.control.exceptions.CommandExecuteException;
+import pvz.control.exceptions.CommandParseException;
 import pvz.logic.GameModel;
 import java.util.Arrays;
 import java.util.List;
@@ -28,30 +30,28 @@ public abstract class Command {
 	protected String getdetails() {return details;}
 	protected String getHelp() {return help;}
 	
-	public static Command parse(String[] commandWords) {
-		for(Command c: AVAILABLE_COMMANDS) {
-			if(c.matchCommand(commandWords[0])) {
-				 Command result= c.create(commandWords);
-				 //quiza debe detectar distintos tipos de illegal parameter
-				if(result==null) {
-					return new IllegalParametersCommand(Messages.COMMAND_PARAMETERS_MISSING);
-				}
-				return result;
+	public static Command parse(String[] commandWords) throws CommandParseException {
+		String name = commandWords.length == 0 ? "" : commandWords[0];
+		for (Command command : AVAILABLE_COMMANDS) {
+			if (command.matchCommand(name)) {
+				return command.create(commandWords);
 			}
 		}
-		return new UnknownCommand();
+		throw new CommandParseException(Messages.UNKNOWN_COMMAND);
 	}
 	
 	boolean matchCommand(String Command) {
 		return Command.equalsIgnoreCase(this.name)||Command.equalsIgnoreCase(this.shortcut);
 	}
 	
-	protected Command create(String [] argumentos) {
-		if(argumentos.length!=1)return null;
+	public Command create(String[] words) throws CommandParseException {
+		if (words.length != 1) {
+			throw new CommandParseException(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+		}
 		return this;
 	}
 	
-	public abstract void execute(GameModel model, GameView view);
+	public abstract void execute(GameModel model, GameView view) throws CommandExecuteException;
 	
 	public static String getAvailableCommandsHelp() {
 	    StringBuilder sb = new StringBuilder();

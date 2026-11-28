@@ -2,6 +2,7 @@ package pvz.control;
 
 import java.util.Arrays;
 
+import pvz.control.exceptions.*;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -25,9 +26,9 @@ public class AddZombieCommand extends Command {
 	}
 
 	@Override
-	protected Command create(String[] words) {
+	public Command create(String[] words) throws CommandParseException{
 		if (words.length < 4) {
-			return new IllegalParametersCommand(Messages.COMMAND_PARAMETERS_MISSING);
+			throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		}
 		// El nombre puede tener dos palabras, como "BucketHead Zombie".
 		int colIndex = words.length - 2;
@@ -37,17 +38,18 @@ public class AddZombieCommand extends Command {
 			int row = Integer.parseInt(words[colIndex + 1]);
 			return new AddZombieCommand(name, new Position(row, col));
 		} catch (NumberFormatException e) {
-			return new IllegalParametersCommand(Messages.INVALID_POSITION);
+			throw new CommandParseException((Messages.INVALID_POSITION + " (%s, %s)").formatted(words[colIndex], words[colIndex + 1]), e);
 		}
 	}
 
 	@Override
-	public void execute(GameModel model, GameView view) {
-		if (model.addZombie(zombieName, position)) {
-			model.update();
-			view.showGame();
-		} else {
-			view.showError(Messages.COULD_NOT_ADD_ZOMBIE);
+	public void execute(GameModel model, GameView view)throws CommandExecuteException {
+		try {
+			model.addZombie(zombieName, position);
+		}catch(GameException e){
+			throw new CommandExecuteException(e);
 		}
+		model.update();
+		view.showGame();
 	}
 }

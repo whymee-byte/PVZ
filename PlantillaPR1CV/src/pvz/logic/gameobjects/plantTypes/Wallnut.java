@@ -1,6 +1,7 @@
-package pvz.logic.gameobjects;
+package pvz.logic.gameobjects.plantTypes;
 
 import pvz.logic.GameWorld;
+import pvz.logic.gameobjects.Plant;
 import pvz.view.Messages;
 import utils.Position;
 
@@ -9,7 +10,7 @@ public class Wallnut extends Plant{
 	private static final int INITIAL_HEALTH = 10;
 	private static final String NAME_AND_SHORT = Messages.WALL_NUT_NAME_SHORTCUT;
 	
-	Wallnut() {
+	public Wallnut() {
 		this(null,null);
 	}
 	protected Wallnut(GameWorld game, Position position) {

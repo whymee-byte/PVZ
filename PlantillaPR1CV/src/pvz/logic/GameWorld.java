@@ -11,7 +11,7 @@ public interface GameWorld {
 	public boolean addGameObject(GameObject gameobj);
 	public void attackPlant(Position p,int damage);
 //	public void attackZombie(Position p,int damage);
-	void damageZombieAt(Position position, int damage);
+	void damageZombieAt(Position position, int damage,boolean porExplosion);
 	void damagePlantAt(Position position, int damage);
 	public void generateSuns();
 	//public boolean checkGameObject(String objectName);
@@ -21,4 +21,5 @@ public interface GameWorld {
 	void zombieDied();
 	void pushAction(GameAction action);
 	public boolean hasObjectInColumn(int col);
+	public void addScore(int amount) ;
 }

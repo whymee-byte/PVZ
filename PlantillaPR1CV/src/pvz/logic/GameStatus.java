@@ -15,5 +15,6 @@ public interface GameStatus {
 	public boolean playerQuits();
 	public int generatedSuns();
 	public int getCaughtSuns() ;
+	public int getScore();
 	
 }

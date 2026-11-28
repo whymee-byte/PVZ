@@ -4,15 +4,17 @@ import java.util.Deque;
 import java.util.Random;
 
 import pvz.control.Level;
+import pvz.control.exceptions.*;
 import pvz.logic.actions.GameAction;
 import pvz.logic.gameobjects.Plant;
 import pvz.logic.gameobjects.PlantFactory;
+import pvz.view.Messages;
 import utils.Position;
 
 public class Game implements GameStatus, GameWorld, GameModel {
 	private static final int INITIAL_COINS = 50;
 	private static final int SUN_VALUE = 10;
-
+	private int score;
 	private boolean catchalreadyExecuted;
 	private int cycles;
 	private int coins;
@@ -88,8 +90,8 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	}
 
 	@Override
-	public boolean addZombie(String name, Position position) {
-		return zombieManager.addZombie(name, position);
+	public void addZombie(String name, Position position) throws GameException {
+		zombieManager.addZombie(name, position);
 	}
 	
 	public void reset() {
@@ -124,30 +126,33 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	public int getCoins() {
 		return coins;
 	}
-	
+	public int getScore() {
+		return score;
+	}
+	public void addScore(int amount) {
+		score+=amount;
+	}
 	public int getRemainingZombies() {
 		return zombieManager.getRemainingZombies();
 	}
 	
 	@Override
-	public boolean addGameObject(String plantName, Position position,boolean cheat) {
+	public void addGameObject(String plantName, Position position,boolean cheat) throws GameException {
 	    if (!isInsideBoard(position) || !isEmpty(position)) {
-	        return false;
+	        throw new InvalidPositionException(position);
 	    }
 
 	    Plant plant = PlantFactory.spawnPlant(plantName, this, position);
 	    if (plant == null ) {
-	        return false;
+	        throw new NotAvailableGameObjectException(plantName);
 	    }
 	    if(cheat) {
 		    addGameObject(plant);
-		    return true;
 	    } else if( getCoins() < plant.getCost()) {
-		    return false;
+		    throw new NotEnoughSunCoinsException(Messages.NOT_ENOUGH_COINS);
 	    } else {
 	    	buyWithCoins(plant.getCost());
 	    	addGameObject(plant);
-		    return true;
 	    }
 	}
 
@@ -170,14 +175,15 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	}
 
 	@Override
-	public void damageZombieAt(Position position, int damage) {
-		container.damageZombieAt(position, damage);
+	public void damageZombieAt(Position position, int damage,boolean porExplosion) {
+		container.damageZombieAt(position, damage,porExplosion);
 	}
 
 	@Override
 	public void reset(Level level, long seed) {
 		this.level=level;
 		this.longSeed=seed;
+		this.score=0;
 		this.cycles=0;
 		this.coins=INITIAL_COINS;
 		this.caughtSuns = 0;
@@ -198,15 +204,21 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		return container.hasObjectInColumn(col);
 	}
 	
-	public boolean catchObject(Position position) {
-		if(catchalreadyExecuted) return false;
-		int caught=container.catchObject(position);
-		if(caught > 0) {
-			catchalreadyExecuted = true;
-			caughtSuns+=caught;
-			return true;
+	@Override
+	public void catchObject(Position position) throws GameException {
+		if (!isInsideBoard(position)) {
+			throw new InvalidPositionException(position);
 		}
-		return false;
+		if (catchalreadyExecuted) {
+			throw new NotCatchablePositionException("You already caught a SUN (*) this turn");
+		}
+		int caught = container.catchObject(position);
+		if (caught == 0) {
+			throw new NotCatchablePositionException(
+					Messages.NO_CATCHABLE_IN_POSITION.formatted(position.column(), position.row()));
+		}
+		catchalreadyExecuted = true;
+		caughtSuns += caught;
 	}
 	public int getCaughtSuns() {
 		return caughtSuns;

@@ -1,5 +1,6 @@
 package pvz.control;
 
+import pvz.control.exceptions.*;
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 import pvz.view.Messages;
@@ -24,25 +25,25 @@ public class AddPlantCommand extends Command{
 		this.position=new Position(r,c);
 	}
 	
-	protected Command create(String [] argumentos) {
-		if(argumentos.length!=4 )return new IllegalParametersCommand(Messages.COMMAND_PARAMETERS_MISSING);
+	public Command create(String[] argumentos) throws CommandParseException {
+		if(argumentos.length!=4 )throw new CommandParseException(Messages.COMMAND_PARAMETERS_MISSING);
 		try {
 			int col=Integer.parseInt(argumentos[2]);
 			int row=Integer.parseInt(argumentos[3]);
 			return new AddPlantCommand(argumentos[1],col,row);
 		} catch(NumberFormatException e){
-			return new IllegalParametersCommand(Messages.COMMAND_INCORRECT_PARAMETER_NUMBER);
+			throw new CommandParseException((Messages.INVALID_POSITION + " (%s, %s)").formatted(argumentos[2], argumentos[3]), e);
 		}
 	}
 	
 	@Override
-	public void execute(GameModel model, GameView view) {
-		if(!model.addGameObject(plantName, position, false)) {
-			view.showError("Could not add plant");
-			return;
-		} else {
-			model.update();
-			view.showGame();
+	public void execute(GameModel model, GameView view) throws CommandExecuteException {
+		try {
+		    model.addGameObject(plantName, position, false);
+		}catch(GameException e) {
+			throw new CommandExecuteException(e);
 		}
+		model.update();
+		view.showGame();
 	}
 }

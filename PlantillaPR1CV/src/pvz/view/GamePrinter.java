@@ -82,7 +82,7 @@ public class GamePrinter implements GameView {
 			buffer.append(Messages.ZOMBIES_WIN);
 		} else if(game.playerWins()) {
 			buffer.append(Messages.PLAYER_WINS);
-			buffer.append("Total score: %d%n"+game.getScore());
+			buffer.append(" Total score: " + game.getScore());
 		}
 		System.out.println(buffer);
 	}

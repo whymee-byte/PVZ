@@ -75,9 +75,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		catchalreadyExecuted=false;
 		cycles++;
 	}
+	
 	public int generatedSuns() {
 		return sunManager.generatedSuns();
 	}
+	
 	@Override
 	public void pushAction(GameAction action) {
 		actions.addLast(action);
@@ -106,7 +108,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		coins -= cost;
 	}
 	
-	
 	public void attackPlant(Position p,int damage) {
 		container.attackPlant(p, damage, NUM_COLS);
 	}
@@ -126,12 +127,15 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	public int getCoins() {
 		return coins;
 	}
+	
 	public int getScore() {
 		return score;
 	}
+	
 	public void addScore(int amount) {
 		score+=amount;
 	}
+	
 	public int getRemainingZombies() {
 		return zombieManager.getRemainingZombies();
 	}
@@ -220,18 +224,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		catchalreadyExecuted = true;
 		caughtSuns += caught;
 	}
+	
 	public int getCaughtSuns() {
 		return caughtSuns;
 	}
+	
 	public void collectSuns() {
 		coins += SUN_VALUE;
 	}
-	
-	/*@Override
-	public boolean addGameObject(String plantType, Position pos) {
-		// TODO Auto-generated method stub
-		//return addGameObject(new());
-		return true;
-	}*/
-
 }

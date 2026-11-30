@@ -45,7 +45,6 @@ public class FileRecordsManager implements RecordsManager {
 				String[] partes = line.split(":");
 				
 				if (!partes[0].equals(level.name())) {
-					line = level.name() + ":" + record;
 					archivo += line + "\n";
 				}
 			}

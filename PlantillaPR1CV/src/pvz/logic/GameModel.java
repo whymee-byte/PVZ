@@ -2,12 +2,11 @@ package pvz.logic;
 
 import utils.Position;
 import pvz.control.Level;
-import pvz.control.exceptions.GameException;
-import pvz.control.exceptions.RecordException;
+import pvz.control.exceptions.*;
 public interface GameModel {
-	void reset();
+	void reset()throws RecordException;
 
-	void reset(Level level, long seed);
+	void reset(Level level, long seed)throws RecordException;
 	void update();
 	void quit();
 	public boolean hasGameFinished();

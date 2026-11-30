@@ -36,11 +36,19 @@ public class ResetCommand extends Command{
 	}
 	
 	@Override
-	public void execute(GameModel model, GameView view) {
+	public void execute(GameModel model, GameView view) throws CommandExecuteException{
 		if(level==null) {
-			model.reset();
+			try {
+				model.reset();
+			}catch(RecordException e) {
+				throw new CommandExecuteException(e);
+			}
 		} else {
-			model.reset(level, seed);
+			try {
+				model.reset(level, seed);
+			}catch(RecordException e) {
+				throw new CommandExecuteException(e);
+			}
 		}
 		view.showGame();
 	}

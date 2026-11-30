@@ -33,7 +33,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	private Deque<GameAction> actions;
 	
 	public Game(Long seed, Level level) {
-		reset(level, seed);
+		try {
+			reset(level, seed);
+		}catch(Exception e) {
+			//Do nothing, no exception found
+		}
 	}
 	
 	public String positionToString(Position position) {
@@ -109,9 +113,13 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		zombieManager.addZombie(name, position);
 	}
 	
-	public void reset() {
+	public void reset() throws RecordException{
+	try {
 		reset(this.level,this.longSeed);
+	}catch(RecordException e) {
+		throw e;
 	}
+	
 	
 	public void generateSuns() {
 		sunManager.addSun();
@@ -197,12 +205,12 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	}
 
 	@Override
-	public void reset(Level level, long seed) {
+	public void reset(Level level, long seed) throws RecordException {
 		this.recordsManager = new FileRecordsManager();
 		try {
 		this.record = recordsManager.getRecord(level);
 		} catch (RecordException e) {
-			//throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+			throw e;
 		}
 		this.level=level;
 		this.longSeed=seed;

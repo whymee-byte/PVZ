@@ -38,17 +38,16 @@ public class FileRecordsManager implements RecordsManager {
 	public void saveRecord(Level level, int record) throws RecordException {
 		try {
 			Scanner scanner = new Scanner(new File(ARCHIVO));
-			String archivo = "";
+			String archivo = level.name() + ":" + record + "\n";
 			
 			while(scanner.hasNextLine()) {
 				String line = scanner.nextLine();
 				String[] partes = line.split(":");
 				
-				if (partes[0].equals(level.name())) {
+				if (!partes[0].equals(level.name())) {
 					line = level.name() + ":" + record;
+					archivo += line + "\n";
 				}
-				
-				archivo += line + "\n";
 			}
 			
 			scanner.close();

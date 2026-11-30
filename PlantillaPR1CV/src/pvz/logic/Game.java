@@ -79,7 +79,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		
 		if (score > record) {
 			record = score;
-			RecordsManager.saveRecord(level, score);
+			//RecordsManager.saveRecord(level, score);
 		}
 	}
 	
@@ -205,7 +205,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		this.zombieManager=new ZombiesManager(this,level,rand);
 		this.sunManager=new SunManager(rand,this);
 		this.catchalreadyExecuted=false;
-		this.record = RecordsManager.getRecord(level);
+		//this.record = RecordsManager.getRecord(level);
 	}
 	
 	public void zombieDied() {

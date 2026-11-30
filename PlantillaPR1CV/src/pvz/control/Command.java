@@ -17,7 +17,8 @@ public abstract class Command {
 			new ResetCommand(),
 			new HelpCommand(),
 			new ExitCommand(),
-			new UpdateCommand()
+			new UpdateCommand(),
+			new ShowRecordCommand()
 	);
 	
 	protected String name;

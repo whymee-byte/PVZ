@@ -8,6 +8,7 @@ import pvz.control.exceptions.*;
 import pvz.logic.actions.GameAction;
 import pvz.logic.gameobjects.Plant;
 import pvz.logic.gameobjects.PlantFactory;
+import pvz.logic.record.FileRecordsManager;
 import pvz.logic.record.RecordsManager;
 import pvz.view.Messages;
 import utils.Position;
@@ -17,6 +18,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	private static final int SUN_VALUE = 10;
 	private int score;
 	private int record;
+	private RecordsManager recordsManager;
 	private boolean catchalreadyExecuted;
 	private int cycles;
 	private int coins;
@@ -77,9 +79,13 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		catchalreadyExecuted=false;
 		cycles++;
 		
-		if (score > record) {
-			record = score;
-			//RecordsManager.saveRecord(level, score);
+		try {
+			if (score > record) {
+				record = score;
+				recordsManager.saveRecord(level, score);
+			}
+		} catch (RecordException e) {
+			
 		}
 	}
 	
@@ -192,6 +198,13 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	@Override
 	public void reset(Level level, long seed) {
+		this.recordsManager = new FileRecordsManager();
+		try {
+		this.record = recordsManager.getRecord(level);
+		} catch (RecordException e) {
+			//throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+		}
+		
 		this.level=level;
 		this.longSeed=seed;
 		this.score=0;
@@ -205,7 +218,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		this.zombieManager=new ZombiesManager(this,level,rand);
 		this.sunManager=new SunManager(rand,this);
 		this.catchalreadyExecuted=false;
-		//this.record = RecordsManager.getRecord(level);
 	}
 	
 	public void zombieDied() {

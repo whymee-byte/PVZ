@@ -12,11 +12,34 @@ public class FileRecordsManager implements RecordsManager {
 	
 	private static final String ARCHIVO = "record.txt";
 	
-	@Override
-	public int getRecord(Level level) throws RecordException {
+	private void checkCorrupted() throws RecordException {
+		Scanner scanner;
 		try {
-			Scanner scanner = new Scanner(new File(ARCHIVO));
-			
+			scanner = new Scanner(new File(ARCHIVO));
+		} catch (Exception e) {
+			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+		}
+		
+		
+		scanner.close();
+	}
+	
+	@Override
+	public int getRecord(Level level) throws RecordException {	
+		try {
+			checkCorrupted();
+		} catch (Exception e) {
+			throw e;
+		}
+		
+		Scanner scanner;
+		try {
+			scanner = new Scanner(new File(ARCHIVO));
+		} catch (Exception e) {
+			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+		}
+		
+		try {
 			while (scanner.hasNextLine()) {
 				String line = scanner.nextLine();
 				String[] partes = line.split(":");
@@ -30,14 +53,19 @@ public class FileRecordsManager implements RecordsManager {
 			scanner.close();
 			return 0;
 		} catch (Exception e) {
-			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+			throw new RecordException(Messages.RECORD_FILE_NOT_READABLE);
 		}
 	}
 
 	@Override
 	public void saveRecord(Level level, int record) throws RecordException {
+		Scanner scanner;
 		try {
-			Scanner scanner = new Scanner(new File(ARCHIVO));
+			scanner = new Scanner(new File(ARCHIVO));
+		} catch (Exception e) {
+			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+		}
+		try {
 			String archivo = level.name() + ":" + record + "\n";
 			
 			while(scanner.hasNextLine()) {
@@ -56,7 +84,7 @@ public class FileRecordsManager implements RecordsManager {
 			writer.close();
 			
 		} catch (Exception e) {
-			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+			throw new RecordException(Messages.RECORD_FILE_NOT_WRITABLE);
 		}
 	}
 }

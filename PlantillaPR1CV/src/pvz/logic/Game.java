@@ -8,6 +8,7 @@ import pvz.control.exceptions.*;
 import pvz.logic.actions.GameAction;
 import pvz.logic.gameobjects.Plant;
 import pvz.logic.gameobjects.PlantFactory;
+import pvz.logic.record.RecordsManager;
 import pvz.view.Messages;
 import utils.Position;
 
@@ -15,6 +16,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	private static final int INITIAL_COINS = 50;
 	private static final int SUN_VALUE = 10;
 	private int score;
+	private int record;
 	private boolean catchalreadyExecuted;
 	private int cycles;
 	private int coins;
@@ -74,6 +76,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		} while (container.removeDead());
 		catchalreadyExecuted=false;
 		cycles++;
+		
+		if (score > record) {
+			record = score;
+			RecordsManager.saveRecord(level, score);
+		}
 	}
 	
 	public int generatedSuns() {
@@ -198,6 +205,7 @@ public class Game implements GameStatus, GameWorld, GameModel {
 		this.zombieManager=new ZombiesManager(this,level,rand);
 		this.sunManager=new SunManager(rand,this);
 		this.catchalreadyExecuted=false;
+		this.record = RecordsManager.getRecord(level);
 	}
 	
 	public void zombieDied() {
@@ -231,5 +239,13 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	
 	public void collectSuns() {
 		coins += SUN_VALUE;
+	}
+	
+	public String getLevel() {
+		return level.name();
+	}
+	
+	public int getRecord() {
+		return record;
 	}
 }

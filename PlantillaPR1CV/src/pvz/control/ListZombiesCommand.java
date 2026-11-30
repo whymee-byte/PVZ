@@ -15,7 +15,6 @@ public class ListZombiesCommand extends Command {
 
 	@Override
 	public void execute(GameModel model, GameView view) {
-		view.showMessage(Messages.AVAILABLE_ZOMBIES + Messages.LINE_SEPARATOR
-				+ ZombieFactory.getAvailableZombies());
+		view.showMessage(Messages.AVAILABLE_ZOMBIES + Messages.LINE_SEPARATOR + ZombieFactory.getAvailableZombies());
 	}
 }

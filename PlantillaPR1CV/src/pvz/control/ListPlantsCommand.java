@@ -1,7 +1,5 @@
 package pvz.control;
 
-
-
 import pvz.logic.GameModel;
 import pvz.view.GameView;
 
@@ -15,6 +13,7 @@ public class ListPlantsCommand extends Command {
 	    this.details = Messages.COMMAND_LIST_PLANTS_DETAILS;
 	    this.help = Messages.COMMAND_LIST_PLANTS_HELP;
 	}
+	
 	@Override
 	public void execute(GameModel model, GameView view) {
 	    view.showMessage(PlantFactory.getAvailablePlants());

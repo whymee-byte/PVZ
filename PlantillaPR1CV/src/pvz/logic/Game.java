@@ -32,7 +32,13 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	private GameObjectContainer container;
 	private Deque<GameAction> actions;
 	
-	public Game(Long seed, Level level){
+	public Game(Long seed, Level level) {
+		this.recordsManager = new FileRecordsManager();
+		try {
+		this.record = recordsManager.getRecord(level);
+		} catch (RecordException e) {
+			//throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+		}
 		reset(level, seed);
 	}
 	
@@ -198,13 +204,6 @@ public class Game implements GameStatus, GameWorld, GameModel {
 
 	@Override
 	public void reset(Level level, long seed) {
-		this.recordsManager = new FileRecordsManager();
-		try {
-		this.record = recordsManager.getRecord(level);
-		} catch (RecordException e) {
-			//throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
-		}
-		
 		this.level=level;
 		this.longSeed=seed;
 		this.score=0;

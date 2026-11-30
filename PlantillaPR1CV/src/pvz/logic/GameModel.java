@@ -3,6 +3,7 @@ package pvz.logic;
 import utils.Position;
 import pvz.control.Level;
 import pvz.control.exceptions.GameException;
+import pvz.control.exceptions.RecordException;
 public interface GameModel {
 	void reset();
 

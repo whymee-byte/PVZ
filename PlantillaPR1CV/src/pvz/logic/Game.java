@@ -114,10 +114,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	}
 	
 	public void reset() throws RecordException{
-	try {
-		reset(this.level,this.longSeed);
-	}catch(RecordException e) {
-		throw e;
+		try {
+			reset(this.level,this.longSeed);
+		} catch(RecordException e) {
+			throw e;
+		}
 	}
 	
 	

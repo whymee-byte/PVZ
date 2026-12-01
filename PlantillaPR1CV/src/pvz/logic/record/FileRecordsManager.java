@@ -23,9 +23,9 @@ public class FileRecordsManager implements RecordsManager {
 		}
 		
 		try {
-			int resultado = 0;
+			int resultado = 0; int i = 1;
 			while (scanner.hasNextLine()) {
-				String[] partes; int i = 1;
+				String[] partes;
 				try {
 				String line = scanner.nextLine();
 				partes = line.split(":");

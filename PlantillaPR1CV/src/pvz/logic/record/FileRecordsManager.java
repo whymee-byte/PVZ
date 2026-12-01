@@ -19,7 +19,7 @@ public class FileRecordsManager implements RecordsManager {
 		try {
 			scanner = new Scanner(new File(ARCHIVO));
 		} catch (Exception e) {
-			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND.formatted(ARCHIVO));
 		}
 		
 		try {
@@ -31,12 +31,12 @@ public class FileRecordsManager implements RecordsManager {
 				partes = line.split(":");
 				} catch (Exception e) {
 					scanner.close();
-					throw new RecordException(Messages.RECORD_FILE_NOT_READABLE);
+					throw new RecordException(Messages.RECORD_FILE_NOT_READABLE.formatted(ARCHIVO));
 				}
 				
 				try {
-					if(Level.valueOfIgnoreCase(partes[0]) == null) throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
-					if (Integer.parseInt(partes[1]) < 0) throw new RecordException(Messages.RECORD_FILE_CORRUPTED);
+					if(Level.valueOfIgnoreCase(partes[0]) == null) throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(ARCHIVO, i));
+					if (Integer.parseInt(partes[1]) < 0) throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(ARCHIVO, i));
 				} catch (Exception e) {
 					scanner.close();
 					throw new RecordException(Messages.RECORD_FILE_CORRUPTED.formatted(ARCHIVO, i));
@@ -62,7 +62,7 @@ public class FileRecordsManager implements RecordsManager {
 		try {
 			scanner = new Scanner(new File(ARCHIVO));
 		} catch (Exception e) {
-			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND);
+			throw new RecordException(Messages.RECORD_FILE_NOT_FOUND.formatted(ARCHIVO));
 		}
 		try {
 			String archivo = level.name() + ":" + record + "\n";
@@ -83,7 +83,7 @@ public class FileRecordsManager implements RecordsManager {
 			writer.close();
 			
 		} catch (Exception e) {
-			throw new RecordException(Messages.RECORD_FILE_NOT_WRITABLE);
+			throw new RecordException(Messages.RECORD_FILE_NOT_WRITABLE.formatted(ARCHIVO));
 		}
 	}
 }

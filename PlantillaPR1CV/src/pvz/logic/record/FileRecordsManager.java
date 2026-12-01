@@ -23,6 +23,7 @@ public class FileRecordsManager implements RecordsManager {
 		}
 		
 		try {
+			int resultado = 0;
 			while (scanner.hasNextLine()) {
 				String[] partes; int i = 1;
 				try {
@@ -43,14 +44,13 @@ public class FileRecordsManager implements RecordsManager {
 				
 				
 				if (partes[0].equals(level.name())) {
-					scanner.close();
-					return Integer.parseInt(partes[1]);
+					resultado = Integer.parseInt(partes[1]);
 				}
 				i++;
 			}
 			
 			scanner.close();
-			return 0;
+			return resultado;
 		} catch (Exception e) {
 			throw e;
 		}

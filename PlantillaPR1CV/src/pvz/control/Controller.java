@@ -1,6 +1,7 @@
 package pvz.control;
 
 import pvz.control.exceptions.GameException;
+import pvz.control.exceptions.RecordException;
 import pvz.logic.Game;
 import pvz.logic.GameModel;
 import pvz.view.GamePrinter;
@@ -13,9 +14,14 @@ public class Controller {
 	private final GameView view;
 
 	public Controller(Game game) {
-		this.game = game;
 		this.view = new GamePrinter(game);
+		//try {
+			this.game = game;
+		//} catch (RecordException e) {
+		//	view.showError(e.getMessage());
+		//}
 	}
+	
 	public void run() {
 		view.showGame();
 		while (!game.hasGameFinished()) {

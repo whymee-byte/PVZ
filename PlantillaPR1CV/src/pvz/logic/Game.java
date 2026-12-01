@@ -32,11 +32,11 @@ public class Game implements GameStatus, GameWorld, GameModel {
 	private GameObjectContainer container;
 	private Deque<GameAction> actions;
 	
-	public Game(Long seed, Level level) {
+	public Game(Long seed, Level level) throws RecordException {
 		try {
 			reset(level, seed);
-		}catch(Exception e) {
-			//Do nothing, no exception found
+		} catch(RecordException e) {
+			throw e;
 		}
 	}
 	

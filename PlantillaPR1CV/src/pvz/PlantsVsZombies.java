@@ -6,6 +6,7 @@ import pvz.logic.*;
 
 import pvz.control.Controller;
 import pvz.control.Level;
+import pvz.control.exceptions.RecordException;
 import pvz.logic.Game;
 import pvz.view.Messages;
 
@@ -66,9 +67,13 @@ public class PlantsVsZombies {
 		System.out.println(String.format(Messages.CONFIGURED_LEVEL, level.name()));
 		System.out.println(String.format(Messages.CONFIGURED_SEED, seed));
 
-		Game game = new Game(seed, level);
-		Controller controller = new Controller(game);
-		controller.run();
+		try {
+			Game game = new Game(seed, level);
+			Controller controller = new Controller(game);
+			controller.run();
+		} catch (RecordException e) {
+			System.out.println(e.getMessage());
+		}
 	}
 
 }
